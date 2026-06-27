@@ -1,0 +1,27 @@
+# Bağımlılıklar
+**/node_modules/
+
+# Üretim çıktıları
+**/dist/
+**/build/
+
+# Gizli ayarlar
+**/.env
+**/.env.*
+!**/.env.example
+
+# Veritabanı ve yedekler
+*.dump
+tac-soguk-depo-*.json
+*TAC-Soguk-Depo-Yedekleri*
+Veritabani-Yedegi/
+
+# Log ve geçici dosyalar
+*.log
+*.pid
+logs/
+.DS_Store
+
+# Teslim ve eski kod yedekleri
+teslim-oncesi-kod-yedegi-*/
+TAC-Soguk-Depo-Teslim-*/

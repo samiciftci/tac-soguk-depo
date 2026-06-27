@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String?
+  address   String?
+  note      String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  entries      StockEntry[]
+  exits        StockExit[]
+  transactions StockTransaction[]
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  name          String
+  barcode       String?
+  unit          String   @default("KG")
+  purchasePrice Float    @default(0)
+  salePrice     Float    @default(0)
+  description   String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  entryItems   StockEntryItem[]
+  exitItems    StockExitItem[]
+  transactions StockTransaction[]
+}
+model Room {
+  id          Int      @id @default(autoincrement())
+  name        String
+  capacityKg  Float?
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  entryItems   StockEntryItem[]
+  exitItems    StockExitItem[]
+  transactions StockTransaction[]
+}
+
+model StockEntry {
+  id         Int      @id @default(autoincrement())
+  receiptNo Int
+  date       DateTime @default(now())
+  plate      String?
+  note       String?
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  items     StockEntryItem[]
+  createdAt DateTime @default(now())
+}
+
+model StockEntryItem {
+  id       Int    @id @default(autoincrement())
+  quantity Float  @default(0)
+  kg       Float  @default(0)
+  price    Float  @default(0)
+  caseType String?
+
+  entryId Int
+  entry   StockEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  roomId Int
+  room   Room @relation(fields: [roomId], references: [id])
+}
+
+model StockExit {
+  id         Int      @id @default(autoincrement())
+  receiptNo Int
+  date       DateTime @default(now())
+  plate      String?
+  note       String?
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  items     StockExitItem[]
+  createdAt DateTime @default(now())
+}
+
+model StockExitItem {
+  id       Int    @id @default(autoincrement())
+  quantity Float  @default(0)
+  kg       Float  @default(0)
+  price    Float  @default(0)
+  caseType String?
+
+  exitId Int
+  exit   StockExit @relation(fields: [exitId], references: [id], onDelete: Cascade)
+
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  roomId Int
+  room   Room @relation(fields: [roomId], references: [id])
+}
+
+model StockTransaction {
+  id          Int      @id @default(autoincrement())
+  type        String
+  receiptNo  Int      @unique
+  sourceReceiptNo Int?
+  date        DateTime @default(now())
+  plate       String?
+  caseType    String?
+  quantity    Float    @default(0)
+  unit        String?
+  netKg       Float    @default(0)
+  unitPrice   Float    @default(0)
+  totalPrice  Float    @default(0)
+  description String?
+  createdAt   DateTime @default(now())
+
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  roomId Int?
+  room   Room? @relation(fields: [roomId], references: [id])
+}

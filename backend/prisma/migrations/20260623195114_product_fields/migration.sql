@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN     "barcode" TEXT,
+ADD COLUMN     "description" TEXT,
+ADD COLUMN     "purchasePrice" DOUBLE PRECISION NOT NULL DEFAULT 0,
+ADD COLUMN     "salePrice" DOUBLE PRECISION NOT NULL DEFAULT 0;
